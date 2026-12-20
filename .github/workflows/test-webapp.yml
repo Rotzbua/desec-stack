@@ -20,22 +20,22 @@ jobs:
     steps:
     - name: Check out code
       uses: actions/checkout@v7
-    - name: Set up Node.js
-      uses: actions/setup-node@v7
+    - name: Set up Bun
+      uses: oven-sh/setup-bun@v2
       with:
-        node-version: 24
+        bun-version: latest
     - name: Install webapp dependencies
-      run: npm install
+      run: bun install --frozen-lockfile
       working-directory: www/webapp
     - name: Run webapp linter
-      run: npm run lint
+      run: bun run lint
       working-directory: www/webapp
     - name: Run webapp tests
-      run: npm test
+      run: bun run test
       working-directory: www/webapp
     - name: Build webapp
-      run: npm run build
+      run: bun run build
       working-directory: www/webapp
     - name: Run webapp smoke test
-      run: npm run test:smoke
+      run: bun run test:smoke
       working-directory: www/webapp
